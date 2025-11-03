@@ -1,6 +1,6 @@
-import * as Sentry from "@sentry/nextjs";
-import { getConfig } from "./utils/config";
+import * as Sentry from '@sentry/nextjs';
+import { getEnv } from './utils/env';
 
 Sentry.init({
-  dsn: getConfig("SENTRY_DNS"),
+  dsn: getEnv('SENTRY_DSN'),
 });

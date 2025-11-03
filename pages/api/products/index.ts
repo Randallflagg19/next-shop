@@ -3,18 +3,17 @@ import { PrismaClient } from '@prisma/client';
 
 export default async (req: NextApiRequest, res: NextApiResponse) => {
   try {
-    const prisma = new PrismaClient();
+    const prisma = new PrismaClient({ log: ['query', 'warn', 'error'] });
+    console.log('[API] GET /api/products');
 
     const products = await prisma.product.findMany();
 
-    if (products.length) {
-      res.status(200).json(products);
-      res.end();
-    } else {
-      res.status(404);
-      res.end();
-    }
-  } catch {
-    res.status(500);
+    console.log(`[API] /api/products -> ${products.length} items`);
+
+    res.status(200).json(products);
+    res.end();
+  } catch (err) {
+    console.error('[API] /api/products error:', err);
+    res.status(500).end();
   }
 };

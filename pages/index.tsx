@@ -25,7 +25,7 @@ export const getServerSideProps: GetServerSideProps = async (context) => {
   if (!session) {
     return {
       redirect: {
-        destination: getEnv('NEXTAUTH_CALLBACK_URL'),
+        destination: '/auth/signin',
         permanent: false,
       },
       props: {

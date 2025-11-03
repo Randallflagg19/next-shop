@@ -52,7 +52,7 @@ export const Checkout = () => {
                   <div className="flex-1 py-6 overflow-y-auto px-4 sm:px-6">
                     <div className="flex items-start justify-between">
                       <Dialog.Title className="text-lg font-medium text-gray-900">
-                        Koszyk
+                        Корзина
                       </Dialog.Title>
                       <div className="ml-3 h-7 flex items-center">
                         <button
@@ -60,7 +60,7 @@ export const Checkout = () => {
                           className="-m-2 p-2 text-gray-400 hover:text-gray-500"
                           onClick={handleCloseMenu}
                         >
-                          <span className="sr-only">Zamknij</span>
+                          <span className="sr-only">Закрыть</span>
                           <XIcon className="h-6 w-6" aria-hidden="true" />
                         </button>
                       </div>
@@ -71,8 +71,8 @@ export const Checkout = () => {
                   </div>
                   <div className="border-t border-gray-200 py-6 px-4 sm:px-6">
                     <div className="flex justify-between text-base font-medium text-gray-900">
-                      <p>Razem:</p>
-                      <p>{totalPrice / 100} zł</p>
+                      <p>Итого:</p>
+                      <p>{new Intl.NumberFormat('ru-RU', { style: 'currency', currency: 'RUB' }).format(totalPrice / 100)}</p>
                     </div>
 
                     <div className="mt-6">
@@ -81,7 +81,7 @@ export const Checkout = () => {
                           onClick={handleCheckout}
                           className="w-full flex justify-center items-center px-6 py-3 border border-transparent rounded-md shadow-sm text-base font-medium text-white bg-indigo-600 hover:bg-indigo-700"
                         >
-                          Do kasy
+                          Оформить заказ
                         </button>
                       ) : null}
                     </div>

@@ -4,7 +4,13 @@ import { getEnv } from './env';
 import { loadStripe } from '@stripe/stripe-js';
 
 export const redirectToCheckout = async (session: Pick<Stripe.Checkout.Session, 'id'>) => {
-  const stripe = await loadStripe(getEnv('NEXT_PUBLIC_STRIPE_PUBLISHABLE_KEY'));
+  const publishableKey = process.env.NEXT_PUBLIC_STRIPE_PUBLISHABLE_KEY;
+  if (!publishableKey) {
+    // eslint-disable-next-line no-console
+    console.error('[Stripe] Missing NEXT_PUBLIC_STRIPE_PUBLISHABLE_KEY');
+    return;
+  }
+  const stripe = await loadStripe(publishableKey);
 
   return stripe!.redirectToCheckout({
     sessionId: session.id,
